@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+port="${PORT:-8000}"
+
+cd "$repo_root"
+
+if ! bundle check >/dev/null 2>&1; then
+  echo "Ruby dependencies are missing. Run 'bundle install' and try again." >&2
+  exit 1
+fi
+
+compat_dir="$(mktemp -d)"
+trap 'rm -rf "$compat_dir"' EXIT
+
+# sassc 2.4 sometimes leaves libsass.so in Ruby's extension directory rather
+# than alongside its Ruby files. Stage it in a temporary load path when needed.
+sassc_path="$(bundle info sassc --path)"
+if [[ ! -f "$sassc_path/lib/sassc/libsass.so" && ! -f "$sassc_path/ext/libsass.so" ]]; then
+  sassc_lib="$(ruby -e 'require "rubygems"; puts Dir.glob(Gem.path.map { |path| "#{path}/extensions/**/sassc-*/sassc/libsass.so" }).first')"
+  if [[ -n "$sassc_lib" ]]; then
+    mkdir -p "$compat_dir/sassc/lib"
+    cp -a "$sassc_path/lib/." "$compat_dir/sassc/lib/"
+    cp "$sassc_lib" "$compat_dir/sassc/lib/sassc/libsass.so"
+    export RUBYLIB="$compat_dir/sassc/lib${RUBYLIB:+:$RUBYLIB}"
+  fi
+fi
+
+# Liquid 4 calls tainted? which Ruby 4 removed.
+if ruby -e 'exit "".respond_to?(:tainted?) ? 0 : 1'; then
+  :
+else
+  printf '%s\n' 'class Object; def tainted?; false; end; end' > "$compat_dir/ruby4.rb"
+  export RUBYOPT="-r$compat_dir/ruby4.rb${RUBYOPT:+ $RUBYOPT}"
+fi
+
+# The published site lives below /my-beat-of-life. Locally, build at / so
+# stylesheets and links work at http://127.0.0.1:<port>/.
+bundle exec jekyll build --baseurl ""
+cd "$repo_root/_site"
+python3 -m http.server "$port" --bind 127.0.0.1
