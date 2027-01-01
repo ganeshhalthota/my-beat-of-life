@@ -2,7 +2,7 @@
 layout: post
 title: "To There and Beyond"
 date: "2014-08-18T22:44:58+05:30"
-preview: "/static/img/_posts/2014-05-12.jpg"
+preview: "/static/img/posts/archive/2014-05-12.jpg"
 ---
 
 <p>It all started with the thought of wanting to take a long ride away from the hubbub of the city and take a ride along the empty spaces beyond it. I have always liked to discover things on my own. So it began with the ride to quench my thirst for the free air and travelling through the expanses of the Deccan Plateau, plus get to smell the fresh air of the western ghats.</p>

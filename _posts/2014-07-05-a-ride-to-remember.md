@@ -2,7 +2,7 @@
 layout: post
 title: "A Ride to Remember"
 date: "2014-07-05T09:09:29+05:30"
-preview: "/static/img/_posts/2014-05-12.jpg"
+preview: "/static/img/posts/archive/2014-05-12.jpg"
 ---
 
 <p>Most of us when we get a new vehicle (in my case its a bike), at least for the first few days are filled with joy of owning it and trying out all the features that it provides. Its a joy like no other.</p>

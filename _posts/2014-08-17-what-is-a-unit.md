@@ -2,7 +2,7 @@
 layout: post
 title: "What is a Unit?"
 date: "2014-08-17T07:34:41+05:30"
-preview: "/static/img/_posts/2014-05-12.jpg"
+preview: "/static/img/posts/archive/2014-05-12.jpg"
 ---
 
 <p>I have been always faced with the question in my mind – “What is a Unit?” or rather a more refined way of putting it would be “What is the basis for measurement that we call as a Unit of it?”. This question comes from the time that somewhere in high school, there was a reference to Invar Steel being used to standardize the measurement across the world and the natural properties that it possess. I have wondered from a long time of the definition of a unit? The very definition of unit is that of something that remains constant over different physical parameters. Wikipedia puts it as “A unit of measurement is a definite magnitude of a physical quantity, defined and adopted by convention or by law, that is used as a standard for measurement of the same physical quantity”, Oxford dictionary puts it as “A quantity chosen as a standard in terms of which other quantities may be expressed”.</p>

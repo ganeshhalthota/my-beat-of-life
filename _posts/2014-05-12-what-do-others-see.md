@@ -2,7 +2,7 @@
 layout: post
 title: "What others see?"
 date: "2014-05-12T21:31:13+05:30"
-preview: "/static/img/_posts/2014-05-12.jpg"
+preview: "/static/img/posts/archive/2014-05-12.jpg"
 ---
 
 <p>When we were kids, we used have our parents or grandparents narrate stories of the past, or about mythology or a random story they heard when they were kids. This feeling of listening to a story is quite different from viewing it, like  a story play out in a drama or in a movie. I came across a strange movie that felt like I was sitting and listening to a story rather watching one. This is none other than the recent Kannada (language) movie – Ulidavaru Kandante (meaning “As seen by the rest”).</p>
