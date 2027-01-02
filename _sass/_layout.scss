@@ -27,6 +27,13 @@
     display: block;
 }
 
+.post-date {
+    color: $grey-color;
+    display: block;
+    font-size: 1.2rem;
+    margin-top: 0.4rem;
+}
+
 /**
  * override column size for mobile
  */

@@ -6,6 +6,7 @@
                     <img src="{{ post.preview | relative_url }}">
                 </a>
                 <div class="post-title">{{ post.title }}</div>
+                <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
            </div>
         </div>
 {% cycle 'end row' : '', '', '</div>' %}
